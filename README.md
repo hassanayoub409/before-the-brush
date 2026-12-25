@@ -106,4 +106,4 @@ The tests check every cost function against a plain NumPy version of its formula
 
 ## License
 
-Code: MIT, see LICENSE. Sample images keep their own licences, see [samples/CREDITS.md](samples/CREDITS.md).
+Code: MIT. Sample images keep their own licences, see [samples/CREDITS.md](samples/CREDITS.md).
