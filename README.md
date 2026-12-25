@@ -4,7 +4,7 @@
 
 ![Demo: choosing a photo and an artwork, painting the preview live, comparing it with the photo, and the How it works tab](assets/demo.gif)
 
-*The demo is sped up: painting this Quick preview took about 75 seconds on a laptop CPU.*
+*The demo is sped up: painting this Quick preview took about 75 seconds on a laptop CPU. Also available as a [video (MP4)](assets/demo.mp4).*
 
 ## The problem
 
