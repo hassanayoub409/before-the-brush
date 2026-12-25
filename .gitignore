@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Renders you make locally (the README gallery in assets/ is committed)
+preview.png
+frames/
+outputs/
+
+# VGG19 weights are downloaded by Keras into ~/.keras/models, never into the repo
+*.h5
