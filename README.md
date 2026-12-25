@@ -63,18 +63,6 @@ The method is Gatys et al.'s neural style transfer, using the cost functions of 
 - **Style cost.** At `block1_conv1` … `block5_conv1` (weights 0.2 each), the **Gram matrix** G = A·Aᵀ records how strongly every pair of filters fires together anywhere in the image. Position is thrown away, so it captures palette and brushwork but not layout. J<sub>style</sub> compares Gram matrices.
 - **Optimisation.** Nothing is trained. Adam updates the **pixels** of the generated image to lower J = α·J<sub>content</sub> + β·J<sub>style</sub>, clipping to [0, 1] after every step.
 
-What changed from the assignment, and why:
-
-| | Assignment | This project | Why |
-|---|---|---|---|
-| Image shape | squashed to 400×400 | any shape, aspect ratio kept | Portraits and pets should not be stretched |
-| Input to VGG19 | raw pixels in [0, 1] | ImageNet preprocessing | Matches how VGG19 was trained; cleaner textures |
-| Starting image | photo + uniform noise ±0.25 | the photo itself | In a few hundred steps the noise never clears and leaves grain |
-| Steps / learning rate | 2,500 / 0.01 | 120–300 / 0.02 | A preview has to finish in minutes on a CPU |
-| α, β | 10, 40 | α = 10, β/α from 10⁻⁹ to 10⁻⁵ | With preprocessing the style cost is ~10⁶× the content cost, so the balance point moves |
-
-Because Adam rescales gradients, only the *ratio* β/α matters, not the overall size of J. Each step on the app's style-strength scale is 10× more weight on style, with 10⁻⁷ as *Balanced*.
-
 ## Bigger renders: command line and Colab
 
 ```bash
@@ -118,4 +106,4 @@ The tests check every cost function against a plain NumPy version of its formula
 
 ## License
 
-Sample images keep their own licences, see [samples/CREDITS.md](samples/CREDITS.md).
+Code: MIT, see LICENSE. Sample images keep their own licences, see [samples/CREDITS.md](samples/CREDITS.md).
